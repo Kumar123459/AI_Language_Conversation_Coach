@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nancy - AI Language Conversation Coach</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-slate-800">
+  <div class="ambient"></div>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <header class="mb-8 flex items-center justify-between">
+      <div>
+        <p class="text-sm font-bold tracking-[0.25em] text-indigo-600">LANGUAGE LAB</p>
+        <h1 class="mt-1 text-3xl font-black text-slate-900">Nancy <span class="text-indigo-600">Coach</span></h1>
+      </div>
+      <div id="progressBadge" class="hidden rounded-full border border-white/70 bg-white/70 px-4 py-2 text-sm font-bold shadow-sm backdrop-blur">
+        Exchange <span id="headerProgress">0</span>/10
+      </div>
+    </header>
+
+    <section id="welcome" class="panel">
+      <div class="text-center">
+        <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 to-violet-600 text-4xl shadow-xl shadow-indigo-200">🗣️</div>
+        <h2 class="text-3xl font-extrabold text-slate-900">Practice a real conversation</h2>
+        <p class="mx-auto mt-3 max-w-xl text-slate-600">Choose a language and scenario, then speak naturally with Nancy.</p>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="section-title"><span>1</span> Choose your language</h3>
+        <div id="languageGrid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></div>
+      </div>
+
+      <div id="scenarioSection" class="mt-8 hidden">
+        <h3 class="section-title"><span>2</span> Choose a scenario</h3>
+        <div id="scenarioGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+
+      <button id="beginButton" disabled class="primary-button mt-8 w-full sm:w-auto">
+        Begin Session
+      </button>
+    </section>
+
+    <section id="conversation" class="hidden">
+      <div class="panel">
+        <div class="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <p id="conversationMeta" class="text-sm font-bold uppercase tracking-wider text-indigo-600"></p>
+            <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Conversation with Nancy</h2>
+          </div>
+          <button id="endEarlyButton" class="secondary-button">End Session</button>
+        </div>
+
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <p id="exchangeLabel" class="mt-2 text-right text-sm font-bold text-slate-500">Exchange 0/10</p>
+
+        <div id="transcript" class="mt-5 max-h-[310px] space-y-4 overflow-y-auto rounded-2xl border border-slate-100 bg-slate-50/70 p-4"></div>
+
+        <div class="mt-5 flex min-h-16 items-center justify-center">
+          <div id="speakingIndicator" class="hidden items-end gap-1" aria-label="Nancy is speaking">
+            <span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span>
+          </div>
+        </div>
+        <audio id="nancyAudio" class="hidden mx-auto mt-2 w-full max-w-xl" controls preload="none" aria-label="Nancy's voice response"></audio>
+        <p id="audioHelp" class="hidden mt-2 text-center text-sm text-slate-500">If you don't hear Nancy, press Play and check the volume.</p>
+
+        <div class="mt-2 flex flex-col items-center">
+          <button id="recordButton" class="record-button" aria-label="Start recording">
+            <span id="micIcon">🎙</span>
+          </button>
+          <p id="recordStatus" class="mt-3 text-sm font-bold text-slate-500">Press and hold to speak</p>
+          <div class="mt-4 flex gap-3">
+            <button id="startRecording" class="primary-button">Start Recording</button>
+            <button id="stopRecording" class="secondary-button" disabled>Stop Recording</button>
+            <button id="submitResponse" class="primary-button" disabled>Submit Response</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback" class="hidden panel">
+      <div class="text-center">
+        <p class="text-sm font-bold uppercase tracking-[0.22em] text-indigo-600">Session complete</p>
+        <h2 class="mt-2 text-3xl font-extrabold text-slate-900">Nancy's Feedback</h2>
+      </div>
+      <div id="feedbackContent" class="mt-8"></div>
+      <button id="newSession" class="primary-button mt-8 w-full sm:w-auto">Start New Session</button>
+    </section>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p id="loadingText" class="mt-4 font-bold text-slate-700">Nancy is preparing...</p>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
